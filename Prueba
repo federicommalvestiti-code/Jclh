@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>título</title>
+    <style>
+        body {
+            font-family: Verdana, sans-serif;
+            background-color: #F0F8FF; /* Azul suave */
+            color: #4A4A4A;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: #FFFAF0; /* Crema suave */
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #87CEFA; /* Azul cielo */
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 2.5em;
+        }
+        .accordion-item {
+            border: 1px solid #DDA0DD; /* Lila suave */
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        .accordion-question {
+            background-color: #E6E6FA; /* Lavanda */
+            color: #4A4A4A;
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        .accordion-question:hover {
+            background-color: #D8BFD8; /* Tono de lila más oscuro */
+        }
+        .accordion-answer {
+            background-color: #FFF0F5; /* Rosa pálido */
+            padding: 0 18px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .accordion-answer.show {
+            max-height: 500px; /* Ajusta este valor si el contenido es más largo */
+            padding-top: 18px;
+            padding-bottom: 18px;
+        }
+        .accordion-question::after {
+            content: '+';
+            font-size: 1.2em;
+            color: #4A4A4A;
+            float: right;
+            margin-left: 5px;
+        }
+        .accordion-question.active::after {
+            content: '-';
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+                font-size: 1.1em;
+            }
+            .container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 2.2em;
+            }
+            .accordion-question {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>título</h1>
+        <p style="text-align: center; font-style: italic;">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+
+        <!-- Primer Desplegable -->
+        <div class="accordion-item">
+            <button class="accordion-question">Pregunta 1: Lorem ipsum dolor sit amet?</button>
+            <div class="accordion-answer">
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            </div>
+        </div>
+
+        <!-- Segundo Desplegable -->
+        <div class="accordion-item">
+            <button class="accordion-question">Pregunta 2: Ullamcorper eget nulla facilisi etiam?</button>
+            <div class="accordion-answer">
+                <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            </div>
+        </div>
+
+        <!-- Tercer Desplegable -->
+        <div class="accordion-item">
+            <button class="accordion-question">Pregunta 3: Quis nostrud exercitation ullamco?</button>
+            <div class="accordion-answer">
+                <p>Nunc sed velit dignissim sodales ut eu sem integer. Quis vel eros donec ac odio tempor. Arcu non sodales neque sodales ut etiam sit amet nisl. Velit euismod in pellentesque massa placerat duis ultricies lacus sed. Cursus risus at ultrices mi tempus. </p>
+            </div>
+        </div>
+
+        <!-- Cuarto Desplegable -->
+        <div class="accordion-item">
+            <button class="accordion-question">Pregunta 4: Condimentum vitae sapien?</button>
+            <div class="accordion-answer">
+                <p>Vitae elementum curabitur vitae nunc sed. At consectetur lorem donec massa. Dignissim suspendisse in est ante in nibh. Id leo in vitae turpis massa sed elementum. Ac placerat vestibulum lectus mauris ultrices eros in cursus. </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const accordionQuestions = document.querySelectorAll('.accordion-question');
+
+        accordionQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const isActive = question.classList.toggle('active');
+
+                if (isActive) {
+                    answer.classList.add('show');
+                } else {
+                    answer.classList.remove('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
